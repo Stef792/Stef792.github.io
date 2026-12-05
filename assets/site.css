@@ -275,6 +275,6 @@ footer a{color:#fff}
 
 .service h3{display:flex;align-items:center;gap:12px}
 .svc-ico{flex:none;color:var(--accent)}
-.handtekening{justify-self:end;width:190px;color:#1b2a4a;transform:rotate(-5deg);margin:4px 12px 0 0}
+.handtekening{justify-self:end;width:170px;color:#0a0a0a;transform:rotate(-5deg);margin:4px 12px 0 0}
 .handtekening svg{display:block;width:100%;height:auto}
 @media (max-width:760px){.handtekening{width:150px}}
