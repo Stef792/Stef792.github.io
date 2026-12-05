@@ -272,3 +272,6 @@ footer a{color:#fff}
 @media (min-width:1061px){.mmenu{display:none!important}}
 @media (prefers-reduced-motion:reduce){.burger i{transition:none}}
 @media (max-width:360px){.sec-head h2{font-size:1.25rem}}
+
+.service h3{display:flex;align-items:center;gap:12px}
+.svc-ico{flex:none;color:var(--accent)}
