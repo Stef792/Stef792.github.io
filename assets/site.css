@@ -87,6 +87,7 @@ section{padding:72px 0}
 .service ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
 .service li::marker{color:var(--accent)}
 .more{font-weight:700;color:var(--text);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px;align-self:end}
+.service:last-child:nth-child(odd){grid-column:1/-1}
 @media (max-width:760px){.services{grid-template-columns:1fr}}
 
 .price-band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
