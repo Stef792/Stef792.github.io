@@ -219,7 +219,7 @@ footer a{color:#fff}
 .crumb a{color:#d6d6d3}
 .page-hero{background:var(--ink);color:#fff}
 .page-hero .wrap{padding-top:48px;padding-bottom:56px;display:grid;gap:18px;max-width:var(--wrap)}
-.page-hero h1{font-size:clamp(1.7rem,7.4vw,3.2rem);overflow-wrap:break-word;hyphens:auto;text-transform:uppercase;max-width:20ch}
+.page-hero h1{font-size:clamp(1.25rem,6.2vw,3.2rem);overflow-wrap:break-word;hyphens:auto;text-transform:uppercase;max-width:20ch}
 .page-hero h1 em{font-style:normal;color:var(--accent)}
 .page-hero p.lead{color:#c9c9c5;font-size:1.15rem;max-width:40em;margin:0}
 .content-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:48px;align-items:start}
