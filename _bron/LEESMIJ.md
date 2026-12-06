@@ -12,3 +12,4 @@ Diensten: GitHub Pages (site), Hostyou (domein en DNS), Cloudflare (formulier), 
 - Build command: `python3 _bron/cloudflare_build.py`, output directory: `dist`.
 - Het script zet enkel de publieke site in dist/, zonder `_bron/`, `.github/` en `CNAME`.
 - Beveiligingsheaders en cache staan in `_headers` (hoofdmap).
+- Als Worker (nieuwe Cloudflare-flow "Create application, From Git repository"): build command `python3 _bron/cloudflare_build.py`, deploy command `npx wrangler deploy`. `wrangler.jsonc` wijst naar dist/.

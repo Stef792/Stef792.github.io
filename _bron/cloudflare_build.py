@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-SKIP = {".git", ".github", "_bron", "dist", "CNAME", "README.md", ".gitignore"}
+SKIP = {".git", ".github", "_bron", "dist", "CNAME", "README.md", ".gitignore", "wrangler.jsonc", "node_modules", ".wrangler"}
 
 if DIST.exists():
     shutil.rmtree(DIST)
