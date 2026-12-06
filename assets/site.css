@@ -87,6 +87,16 @@ nav a:hover{color:#fff}
   .fact span{display:block;line-height:1.4}
   .fact-link{padding-top:12px}
 }
+/* smalle Android (bv. Galaxy S24, 360 px): kader iets compacter zodat hij volledig in beeld past */
+@media (max-width:370px){
+  .hero-grid{padding-top:16px}
+  .hero h1{font-size:1.6rem}
+  .facts{padding:14px 16px;gap:10px}
+  .fact{gap:10px}
+  .fact .num{min-width:52px;font-size:1.15rem}
+  .fact span{font-size:.9rem}
+  .fact-link{padding-top:10px}
+}
 
 /* secties */
 section{padding:72px 0}
