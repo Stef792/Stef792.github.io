@@ -7,3 +7,8 @@
 - `.github/workflows/maandtest.yml` stuurt op de 1ste van elke maand een testaanvraag.
 
 Diensten: GitHub Pages (site), Hostyou (domein en DNS), Cloudflare (formulier), Resend (mail), Umami (bezoekers), Google Search Console en Bedrijfsprofiel.
+
+## Cloudflare Pages
+- Build command: `python3 _bron/cloudflare_build.py`, output directory: `dist`.
+- Het script zet enkel de publieke site in dist/, zonder `_bron/`, `.github/` en `CNAME`.
+- Beveiligingsheaders en cache staan in `_headers` (hoofdmap).
