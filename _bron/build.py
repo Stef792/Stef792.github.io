@@ -41,6 +41,10 @@ SVC_ICON = {
     "loxone-domotica": '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M8.5 12l3.5-3 3.5 3"/><path d="M9.5 11.2V15h5v-3.8"/><path d="M11 19h2"/>',
     "zelfbouwers": '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
 }
+# Foto bovenaan een dienstpagina: slug -> (bestandsnaam zonder extensie, alt-tekst, hoogte bij 800 breed)
+HERO_FOTO = {
+    "elektriciteitswerken": ("zekeringkast-renovatie", "Zekeringkast in uitvoering bij een renovatie, door SN PowerSolutions", 1067),
+}
 def svc_icon(slug):
     return f'<svg class="svc-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{SVC_ICON[slug]}</svg>'
 
@@ -401,10 +405,14 @@ def service_page(slug, name, title, desc, h1, lead, body, faqs, service_type):
     biz = dict(BUSINESS)
     html = head(r, title, desc, slug + "/", [biz, svc, crumbs, faq_ld(faqs)])
     html += header(r, False)
+    f = HERO_FOTO.get(slug)
+    foto = (f'\n      <div class="hero-foto"><picture><source srcset="../assets/foto/{f[0]}.webp" type="image/webp">'
+            f'<img src="../assets/foto/{f[0]}.jpg" alt="{f[1]}" width="800" height="{f[2]}"></picture></div>') if f else ""
     others = "".join(f'<a href="../{s}/">{n}<span>{d}</span></a>' for s, n, d in SERVICES if s != slug)
     html += f'''<main id="top">
-  <div class="page-hero">
+  <div class="page-hero{' met-foto' if foto else ''}">
     <div class="wrap">
+      <div class="hero-tekst">
       <p class="crumb"><a href="../index.html">Home</a> / {name}</p>
       <h1>{h1}</h1>
       <p class="lead">{lead}</p>
@@ -412,6 +420,7 @@ def service_page(slug, name, title, desc, h1, lead, body, faqs, service_type):
         <a class="btn" href="../index.html#offerte">Vraag uw offerte aan</a>
         <a class="btn btn-wa" href="{WA}" rel="noopener">{I_WA}Stuur een WhatsApp</a>
       </div>
+      </div>{foto}
     </div>
   </div>
   <section>
