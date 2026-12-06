@@ -74,6 +74,19 @@ nav a:hover{color:#fff}
 .fact-link em::after{content:" \2192"}
 .fact-link:hover strong{color:var(--accent)}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:32px;padding-top:40px;padding-bottom:48px}}
+/* gsm: kortere titel, geen dubbele knoppen (balk onderaan heeft Bel, WhatsApp, Contact), kader hoger in beeld */
+@media (max-width:860px){
+  .hero-grid{gap:18px;padding-top:20px}
+  .kicker{margin-bottom:10px}
+  .hero h1{font-size:1.75rem}
+  .hero .h-hz{display:none}
+  .hero p.lead{display:none}
+  .hero .hero-actions{display:none}
+  .facts{padding:18px 20px;gap:12px}
+  .fact .num{min-width:62px;font-size:1.3rem}
+  .fact span{display:block;line-height:1.4}
+  .fact-link{padding-top:12px}
+}
 
 /* secties */
 section{padding:72px 0}

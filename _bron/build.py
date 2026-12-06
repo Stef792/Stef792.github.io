@@ -212,7 +212,7 @@ def home():
     <div class="wrap hero-grid">
       <div>
         <p class="kicker">Algemene elektriciteitswerken</p>
-        <h1>Uw elektricien in <em>Beringen, Heusden-Zolder</em> en omgeving</h1>
+        <h1>Uw elektricien in <em>Beringen<span class="h-hz">, Heusden-Zolder</span></em> en omgeving</h1>
         <p class="lead">Renovatie, nieuwbouw, keuringen, laadpalen en Loxone domotica.</p>
         <div class="hero-actions">
           <a class="btn" href="#offerte">Vraag uw offerte aan</a>
