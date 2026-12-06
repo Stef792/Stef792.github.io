@@ -68,7 +68,7 @@ def head(r, title, desc, path, extra_ld=(), robots="index, follow"):
 <meta name="robots" content="{robots}">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://sn-formulier.stef-neuteleers.workers.dev https://gateway.umami.is https://cloud.umami.is; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#060808">
+<meta name="theme-color" content="#1A1B1C">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_BE">
