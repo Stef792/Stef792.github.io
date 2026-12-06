@@ -1,0 +1,29 @@
+name: Maandtest formulier
+
+# Stuurt op de 1ste van elke maand een testaanvraag met foto naar het formulier.
+# Komt de mail "Aanvraag Iets anders | Maandtest, Beringen" binnen, dan werkt alles.
+on:
+  schedule:
+    - cron: "13 7 1 * *"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testaanvraag versturen
+        run: |
+          T=$(( ($(date +%s) - 60) * 1000 ))
+          RES=$(curl -s -w "\n%{http_code}" -X POST "https://sn-formulier.stef-neuteleers.workers.dev/" \
+            -H "Origin: https://snpowersolutions.be" \
+            --form-string "naam=Maandtest" \
+            --form-string "gemeente=Beringen" \
+            --form-string "email=power@sninfrasolutions.be" \
+            --form-string "type=Iets anders" \
+            --form-string "omschrijving=Automatische maandtest van het formulier op snpowersolutions.be. Komt deze mail met foto binnen, dan werkt alles." \
+            --form-string "t=$T" \
+            -F "bijlage=@.github/maandtest.jpg;type=image/jpeg")
+          echo "$RES"
+          echo "$RES" | tail -n1 | grep -q 200
+          echo "$RES" | head -n1 | grep -q '"ok":true'
