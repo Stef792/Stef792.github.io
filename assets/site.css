@@ -274,3 +274,5 @@ footer a{color:#fff}
 .handtekening svg{display:block;width:100%;height:auto}
 @media (max-width:760px){.handtekening{width:150px}}
 .about-photo picture{display:contents}
+.field .hint{display:block;margin-top:6px;color:#6b6f72;font-size:.85rem}
+.field input[type=file]{padding:10px;background:#fff;cursor:pointer}

@@ -6,7 +6,7 @@
 <title>Elektricien Beringen, Heusden-Zolder en Kempen | SN PowerSolutions</title>
 <meta name="description" content="Elektricien Stef Neuteleers, Loxone Silver Partner in Beringen en omgeving. Renovatie, nieuwbouw, keuring AREI, laadpalen en domotica. Duidelijke offerte vooraf. Bel 0456 98 28 15.">
 <meta name="robots" content="index, follow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://gateway.umami.is https://cloud.umami.is; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://gateway.umami.is https://cloud.umami.is; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#060808">
 <link rel="canonical" href="https://snpowersolutions.be/">
@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=c7270c66">
+<link rel="stylesheet" href="assets/site.css?v=f363d531">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="2ccbaeea-86df-45ed-b9c5-fb696b8682c1" data-domains="snpowersolutions.be"></script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -306,7 +306,11 @@
     <div class="wrap">
       <div class="sec-head"><h2>Offerte aanvragen</h2><p>Vertel kort wat u nodig hebt. U krijgt binnen twee werkdagen antwoord.</p></div>
       <div class="quote-grid">
-        <form id="quote-form" novalidate>
+        <form id="quote-form" action="https://formsubmit.co/power@sninfrasolutions.be" method="POST" enctype="multipart/form-data" novalidate>
+          <input type="hidden" name="_subject" value="Aanvraag via snpowersolutions.be">
+          <input type="hidden" name="_next" value="https://snpowersolutions.be/bedankt/">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
           <div class="field"><label for="naam">Naam</label><input id="naam" name="naam" autocomplete="name" required></div>
           <div class="field"><label for="gemeente">Gemeente</label><input id="gemeente" name="gemeente" autocomplete="address-level2" required></div>
           <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
@@ -321,7 +325,11 @@
             <label class="radio" for="ouder-weet"><input type="radio" id="ouder-weet" name="ouder_dan_10_jaar" value="weet niet"> Weet ik niet</label>
           </fieldset></div>
           <div class="field full"><label for="omschrijving">Omschrijving</label><textarea id="omschrijving" name="omschrijving" placeholder="Bijvoorbeeld: badkamer renoveren, 6 stopcontacten en 3 lichtpunten, nieuwe kring voor de wasmachine." required></textarea></div>
-          <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <div class="field full"><label for="fotos">Foto's of plannen <span class="opt">(optioneel)</span></label>
+            <input id="fotos" type="file" accept="image/*,application/pdf" multiple>
+            <small class="hint">Bijvoorbeeld van uw zekeringkast of het keuringsverslag. Tot 5 bestanden.</small>
+            <div id="foto-inputs" hidden></div></div>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <p id="form-status" role="status" aria-live="polite"></p>
           <div class="form-foot">
             <small>Uw gegevens worden enkel gebruikt om uw aanvraag te beantwoorden. Zie de <a href="privacy/">privacyverklaring</a>.</small>
@@ -369,35 +377,61 @@ bs.forEach(b=>b.addEventListener("click",()=>set(m.hidden)));m.querySelectorAll(
 document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false);});})();
 </script>
 <script>
-/* Offerteformulier via Web3Forms: aanvragen komen binnen op power@sninfrasolutions.be */
-const FORM_ENDPOINT = "https://api.web3forms.com/submit";
-const ACCESS_KEY = "dadb003b-fc28-48ef-94f0-7b25d0167b8a";
+/* Offerteformulier via FormSubmit: aanvragen en bijlagen komen binnen op power@sninfrasolutions.be */
 const form = document.getElementById("quote-form");
 const statusEl = document.getElementById("form-status");
 const submitBtn = form.querySelector('button[type="submit"]');
+const picker = document.getElementById("fotos");
+const holder = document.getElementById("foto-inputs");
+const MAX_FILES = 5, MAX_TOTAL = 9.5 * 1024 * 1024;
 function showStatus(type, text){ statusEl.className = type; statusEl.textContent = text; }
+function shrink(file){
+  return new Promise((resolve) => {
+    if (!file.type.startsWith("image/")) return resolve(file);
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const max = 1600, sc = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob((b) => {
+        URL.revokeObjectURL(url);
+        if (!b) return resolve(file);
+        resolve(new File([b], file.name.replace(/\.[^.]+$/, "") + ".jpg", {type: "image/jpeg"}));
+      }, "image/jpeg", 0.8);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+}
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (form.botcheck && form.botcheck.checked) return;
+  if (form._honey && form._honey.value) return;
   const missing = [...form.querySelectorAll("[required]")].filter(el => !el.value.trim());
-  const email = form.email.value.trim();
   if (missing.length){ showStatus("warn", "Vul nog even alle verplichte velden in: naam, gemeente, e-mail, soort werk en omschrijving."); missing[0].focus(); return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showStatus("warn", "Dat e-mailadres lijkt niet te kloppen. Kijkt u het even na?"); form.email.focus(); return; }
-  const data = new FormData(form);
-  data.delete("botcheck");
-  data.append("access_key", ACCESS_KEY);
-  data.append("subject", "Offerteaanvraag " + form.type.value + " | " + form.naam.value.trim() + ", " + form.gemeente.value.trim());
-  data.append("from_name", "Website SN PowerSolutions");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())){ showStatus("warn", "Dat e-mailadres lijkt niet te kloppen. Kijkt u het even na?"); form.email.focus(); return; }
+  const files = [...picker.files];
+  if (files.length > MAX_FILES){ showStatus("warn", "Maximaal " + MAX_FILES + " bestanden. Stuur de rest gerust via WhatsApp."); return; }
   submitBtn.disabled = true; submitBtn.textContent = "Bezig met versturen...";
-  try{
-    const res = await fetch(FORM_ENDPOINT, {method:"POST", body:data, headers:{Accept:"application/json"}});
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok || json.success === false) throw new Error();
-    form.reset();
-    showStatus("ok", "Bedankt, uw aanvraag is goed ontvangen. U hoort binnen twee werkdagen van mij.");
-  }catch{
-    showStatus("warn", "Versturen lukte niet. Probeer het later opnieuw, of bel mij op 0456 98 28 15.");
-  }finally{ submitBtn.disabled = false; submitBtn.textContent = "Aanvraag versturen"; }
+  holder.innerHTML = "";
+  let total = 0;
+  for (let i = 0; i < files.length; i++){
+    const f = await shrink(files[i]);
+    total += f.size;
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.name = "bijlage_" + (i + 1);
+    const dt = new DataTransfer(); dt.items.add(f); inp.files = dt.files;
+    holder.appendChild(inp);
+  }
+  if (total > MAX_TOTAL){
+    holder.innerHTML = "";
+    submitBtn.disabled = false; submitBtn.textContent = "Aanvraag versturen";
+    showStatus("warn", "De bestanden zijn samen te groot. Stuur grote plannen gerust via WhatsApp of mail.");
+    return;
+  }
+  form._subject.value = "Aanvraag " + form.type.value + " | " + form.naam.value.trim() + ", " + form.gemeente.value.trim();
+  HTMLFormElement.prototype.submit.call(form);
 });
 </script>
 </body>
