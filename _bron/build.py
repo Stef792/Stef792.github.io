@@ -44,6 +44,7 @@ SVC_ICON = {
 # Foto bovenaan een dienstpagina: slug -> (bestandsnaam zonder extensie, alt-tekst, hoogte bij 800 breed)
 HERO_FOTO = {
     "elektriciteitswerken": ("zekeringkast-renovatie", "Zekeringkast in uitvoering bij een renovatie, door SN PowerSolutions", 1067),
+    "laadpaal-thuisbatterij": ("laadpaal-gevel", "Laadpaal aan de gevel van een woning, geplaatst door SN PowerSolutions", 819, "60% 50%"),
 }
 def svc_icon(slug):
     return f'<svg class="svc-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{SVC_ICON[slug]}</svg>'
@@ -407,7 +408,8 @@ def service_page(slug, name, title, desc, h1, lead, body, faqs, service_type):
     html += header(r, False)
     f = HERO_FOTO.get(slug)
     foto = (f'\n      <div class="hero-foto"><picture><source srcset="../assets/foto/{f[0]}.webp" type="image/webp">'
-            f'<img src="../assets/foto/{f[0]}.jpg" alt="{f[1]}" width="800" height="{f[2]}"></picture></div>') if f else ""
+            f'<img src="../assets/foto/{f[0]}.jpg" alt="{f[1]}" width="800" height="{f[2]}"'
+            + (f' style="object-position:{f[3]}"' if len(f) > 3 else '') + '></picture></div>') if f else ""
     others = "".join(f'<a href="../{s}/">{n}<span>{d}</span></a>' for s, n, d in SERVICES if s != slug)
     html += f'''<main id="top">
   <div class="page-hero{' met-foto' if foto else ''}">
