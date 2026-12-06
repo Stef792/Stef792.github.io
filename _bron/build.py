@@ -104,11 +104,11 @@ def header(r, home):
   <nav id="mmenu" class="mmenu" aria-label="Menu" hidden>
     <a href="{h or '#top'}">Home</a>
     <a href="{h}#diensten">Diensten</a>
-    <a href="{r}elektriciteitswerken/">Renovatie &amp; nieuwbouw</a>
-    <a href="{r}keuring-arei/">Keuringen &amp; AREI</a>
-    <a href="{r}laadpaal-thuisbatterij/">Laadpalen &amp; thuisbatterijen</a>
-    <a href="{r}loxone-domotica/">Loxone domotica</a>
-    <a href="{r}zelfbouwers/">Begeleiding zelfbouwers</a>
+    <a class="mm-svc" href="{r}elektriciteitswerken/">{svc_icon("elektriciteitswerken")}Renovatie &amp; nieuwbouw</a>
+    <a class="mm-svc" href="{r}keuring-arei/">{svc_icon("keuring-arei")}Keuringen &amp; AREI</a>
+    <a class="mm-svc" href="{r}laadpaal-thuisbatterij/">{svc_icon("laadpaal-thuisbatterij")}Laadpalen &amp; thuisbatterijen</a>
+    <a class="mm-svc" href="{r}loxone-domotica/">{svc_icon("loxone-domotica")}Loxone domotica</a>
+    <a class="mm-svc" href="{r}zelfbouwers/">{svc_icon("zelfbouwers")}Begeleiding zelfbouwers</a>
     <a href="{h}#over-mij">Over mij</a>
     <a href="{h}#offerte">Contact</a>
   </nav>

@@ -261,6 +261,8 @@ footer a{color:#fff}
 .mmenu{background:var(--ink-2);border-top:1px solid var(--ink-line);display:grid;padding:8px 20px 16px}
 .mmenu[hidden]{display:none}
 .mmenu a{color:#fff;text-decoration:none;font-weight:700;padding:13px 4px;border-bottom:1px solid var(--ink-line)}
+.mmenu .mm-svc{display:flex;align-items:center;gap:12px}
+.mmenu .mm-svc .svc-ico{width:22px;height:22px}
 .mmenu a:last-child{border-bottom:0;color:var(--accent)}
 @media (max-width:1060px){.menu-li{display:list-item}}
 @media (min-width:1061px){.mmenu{display:none!important}}
