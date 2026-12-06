@@ -81,7 +81,6 @@ nav a:hover{color:#fff}
   .hero h1{font-size:1.75rem}
   .hero .h-hz{display:none}
   .hero p.lead{display:none}
-  .hero .hero-actions{display:none}
   .facts{padding:18px 20px;gap:12px}
   .fact .num{min-width:62px;font-size:1.3rem}
   .fact span{display:block;line-height:1.4}
@@ -255,6 +254,15 @@ footer a{color:#fff}
 .hero-foto::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--accent)}
 @media (max-width:860px){.page-hero.met-foto .wrap{grid-template-columns:1fr;row-gap:28px}.hero-foto{height:300px}}
 .page-hero p.lead{color:#c9c9c5;font-size:1.15rem;max-width:40em;margin:0}
+/* gsm: balk onderaan heeft Bel, WhatsApp en Contact, dus geen dubbele knoppen bovenaan; foto meteen in beeld */
+@media (max-width:760px){
+  .hero .hero-actions,.page-hero .hero-actions{display:none}
+  .page-hero .wrap{padding-top:24px;padding-bottom:40px}
+  .page-hero .hero-tekst{gap:12px}
+  .page-hero p.lead{font-size:1.05rem}
+  .page-hero.met-foto .wrap{row-gap:18px}
+  .hero-foto{height:250px}
+}
 .content-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:48px;align-items:start}
 .prose{display:grid;gap:14px;max-width:44em}
 .prose h2{font-size:clamp(1.4rem,2.8vw,1.8rem);text-transform:uppercase;margin-top:18px}
