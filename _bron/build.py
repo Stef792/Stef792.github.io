@@ -141,7 +141,7 @@ def footer(r, home):
 <nav class="mbar" aria-label="Snel contact">
   <a href="tel:{PHONE_TEL}">{I_PHONE}Bel</a>
   <a class="wa" href="{WA}" rel="noopener">{I_WA}WhatsApp</a>
-  <a class="off" href="{h}#offerte">Contact</a>
+  <a class="off" href="{h}#offerte">Offerte</a>
 </nav>
 {MENU_JS}
 '''
